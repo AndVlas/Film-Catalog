@@ -1,59 +1,109 @@
-# EffectiveMobileTestwork
+# Каталог фильмов
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+Приложение "Каталог фильмов" на Angular для просмотра списка фильмов, поиска по названию и просмотра детальной информации о фильме.
 
-## Development server
+## Технологии
 
-To start a local development server, run:
+- Angular 19
+- TypeScript
+- SCSS (BEM методология)
+- RxJS
+- json-server (для API)
 
-```bash
-ng serve
-```
+## Функциональность
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- ✅ Отображение списка фильмов
+- ✅ Поиск по названию в реальном времени
+- ✅ Просмотр детальной карточки фильма
+- ✅ Адаптивная верстка
+- ✅ Семантическая разметка
+- ✅ BEM методология CSS
+- ✅ Обработка ошибок при загрузке данных
+- ✅ Оптимизация производительности (lazy loading, trackBy, signals)
+- ✅ Анимации и плавные переходы
 
-## Code scaffolding
+## Установка и запуск
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### 1. Установка зависимостей
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### 2. Запуск json-server
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+В отдельном терминале запустите json-server для API:
 
 ```bash
-ng test
+npm run server
 ```
 
-## Running end-to-end tests
+Сервер будет доступен по адресу `http://localhost:3000`
 
-For end-to-end (e2e) testing, run:
+### 3. Запуск Angular приложения
+
+В другом терминале запустите Angular приложение:
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Приложение будет доступно по адресу `http://localhost:4200`
 
-## Additional Resources
+## Структура проекта
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── movie-list/      # Компонент списка фильмов с поиском
+│   │   ├── movie-card/       # Компонент карточки фильма
+│   │   └── movie-detail/     # Компонент детальной страницы фильма
+│   ├── models/
+│   │   └── movie.interface.ts  # Интерфейс Movie
+│   ├── services/
+│   │   └── movie.service.ts    # Сервис для работы с API
+│   └── app.routes.ts          # Роутинг
+├── styles.scss                 # Глобальные стили
+└── index.html
+```
+
+## API
+
+Приложение использует json-server для эмуляции REST API. Данные хранятся в файле `db.json`.
+
+### Эндпоинты:
+
+- `GET /movies` - получить все фильмы
+- `GET /movies/:id` - получить фильм по ID
+- `GET /movies?title_like=query` - поиск фильмов по названию
+
+## Особенности реализации
+
+### Оптимизации:
+
+- Использование Angular Signals для реактивности
+- Lazy loading изображений
+- TrackBy функция для оптимизации рендеринга списка
+- Lazy loading компонентов через роутинг
+- Computed signals для фильтрации
+
+### Стили:
+
+- BEM методология для именования классов
+- Адаптивная верстка (mobile-first подход)
+- CSS Grid и Flexbox для layout
+- Плавные анимации и переходы
+
+### Обработка ошибок:
+
+- Retry механизм для HTTP запросов
+- Отображение понятных сообщений об ошибках
+- Возможность повторной попытки загрузки
+
+## Скрипты
+
+- `npm start` - запуск dev сервера Angular
+- `npm run server` - запуск json-server
+- `npm run build` - сборка проекта для production
+- `npm test` - запуск тестов

@@ -1,0 +1,70 @@
+<section class="movie-detail">
+  <div class="movie-detail__container">
+    @if (isLoading()) {
+      <div class="movie-detail__loading">
+        <div class="movie-detail__spinner"></div>
+        <p class="movie-detail__loading-text">Загрузка фильма...</p>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="movie-detail__error">
+        <p class="movie-detail__error-text">{{ error() }}</p>
+        <a routerLink="/" class="movie-detail__back-button">
+          Вернуться к каталогу
+        </a>
+      </div>
+    }
+
+    @if (movie() && !isLoading() && !error()) {
+      <article class="movie-detail__card">
+        <a routerLink="/" class="movie-detail__back-link">
+          <svg class="movie-detail__back-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Назад к каталогу
+        </a>
+
+        <div class="movie-detail__content">
+          <div class="movie-detail__poster-wrapper">
+            <img 
+              [src]="movie()!.poster" 
+              [alt]="movie()!.title"
+              class="movie-detail__poster"
+              loading="lazy"
+            />
+            <div class="movie-detail__rating">
+              <svg class="movie-detail__star-icon" width="24" height="24" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+              </svg>
+              <span class="movie-detail__rating-value">{{ movie()!.rating }}</span>
+            </div>
+          </div>
+
+          <div class="movie-detail__info">
+            <header class="movie-detail__header">
+              <h1 class="movie-detail__title">{{ movie()!.title }}</h1>
+              <div class="movie-detail__meta">
+                <span class="movie-detail__year">{{ movie()!.year }}</span>
+                <span class="movie-detail__duration">{{ movie()!.duration }} мин</span>
+                <span class="movie-detail__genre">{{ movie()!.genre }}</span>
+              </div>
+            </header>
+
+            <div class="movie-detail__details">
+              <div class="movie-detail__detail-item">
+                <span class="movie-detail__detail-label">Режиссер:</span>
+                <span class="movie-detail__detail-value">{{ movie()!.director }}</span>
+              </div>
+            </div>
+
+            <div class="movie-detail__description">
+              <h2 class="movie-detail__description-title">Описание</h2>
+              <p class="movie-detail__description-text">{{ movie()!.description }}</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

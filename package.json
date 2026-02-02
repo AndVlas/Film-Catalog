@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:effective-mobile-testwork": "node dist/effective-mobile-testwork/server/server.mjs"
+    "serve:ssr:effective-mobile-testwork": "node dist/effective-mobile-testwork/server/server.mjs",
+    "server": "npx json-server --watch db.json --port 3000"
   },
   "private": true,
   "dependencies": {
@@ -33,6 +34,7 @@
     "@types/jasmine": "~5.1.0",
     "@types/node": "^18.18.0",
     "jasmine-core": "~5.6.0",
+    "json-server": "^1.0.0-beta.5",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",

@@ -1,0 +1,28 @@
+<article class="movie-card">
+  <a [routerLink]="['/movie', movie.id]" class="movie-card__link">
+    <div class="movie-card__poster-wrapper">
+      <img 
+        [src]="movie.poster" 
+        [alt]="movie.title"
+        class="movie-card__poster"
+        loading="lazy"
+      />
+      <div class="movie-card__overlay">
+        <div class="movie-card__rating">
+          <svg class="movie-card__star-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+          </svg>
+          <span class="movie-card__rating-value">{{ movie.rating }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="movie-card__content">
+      <h2 class="movie-card__title">{{ movie.title }}</h2>
+      <div class="movie-card__meta">
+        <span class="movie-card__year">{{ movie.year }}</span>
+        <span class="movie-card__duration">{{ movie.duration }} мин</span>
+      </div>
+      <p class="movie-card__genre">{{ movie.genre }}</p>
+    </div>
+  </a>
+</article>

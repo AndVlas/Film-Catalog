@@ -1,0 +1,53 @@
+<section class="movie-list">
+  <div class="movie-list__container">
+    <header class="movie-list__header">
+      <h1 class="movie-list__title">Каталог фильмов</h1>
+      <div class="movie-list__search">
+        <input
+          type="text"
+          class="movie-list__search-input"
+          placeholder="Поиск по названию..."
+          [value]="searchTerm()"
+          (input)="onSearchChange($any($event.target).value)"
+          aria-label="Поиск фильмов"
+        />
+        <svg class="movie-list__search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </header>
+
+    @if (isLoading()) {
+      <div class="movie-list__loading">
+        <div class="movie-list__spinner"></div>
+        <p class="movie-list__loading-text">Загрузка фильмов...</p>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="movie-list__error">
+        <p class="movie-list__error-text">{{ error() }}</p>
+        <button class="movie-list__error-button" (click)="loadMovies()">
+          Попробовать снова
+        </button>
+      </div>
+    }
+
+    @if (!isLoading() && !error()) {
+      @if (filteredMovies().length === 0) {
+        <div class="movie-list__empty">
+          <p class="movie-list__empty-text">
+            {{ searchTerm() ? 'Фильмы не найдены' : 'Нет доступных фильмов' }}
+          </p>
+        </div>
+      } @else {
+        <div class="movie-list__grid">
+          @for (movie of filteredMovies(); track movie.id) {
+            <app-movie-card [movie]="movie" />
+          }
+        </div>
+      }
+    }
+  </div>
+</section>
